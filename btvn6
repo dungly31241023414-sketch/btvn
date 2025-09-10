@@ -1,0 +1,65 @@
+# 1. Function to find maximum of three numbers
+def max_of_three(a, b, c):
+    return max(a, b, c)
+print("Max of (3, 7, 5):", max_of_three(3, 7, 5))
+# 2. Function to sum all numbers in a list
+def sum_list(numbers):
+    return sum(numbers)
+print("Sum of [1, 2, 3, 4, 5]:", sum_list([1, 2, 3, 4, 5]))
+# 3. Program to reverse a string
+def reverse_string(s):
+    return s[::-1]
+print("Reverse of 'hello':", reverse_string("hello"))
+# 4. Function to calculate factorial
+def factorial(n):
+    if n < 0:
+        return None
+    result = 1
+    for i in range(1, n+1):
+        result *= i
+    return result
+print("Factorial of 5:", factorial(5))
+# 5. Function to check prime number
+def is_prime(n):
+    if n < 2:
+        return False
+    for i in range(2, int(n**0.5)+1):
+        if n % i == 0:
+            return False
+    return True
+print("Is 17 prime?", is_prime(17))
+print("Is 18 prime?", is_prime(18))
+# 6. Function to print prime numbers
+def primes_less_than(n):
+    return [i for i in range(2, n) if is_prime(i)]
+def first_n_primes(N):
+    primes = []
+    num = 2
+    while len(primes) < N:
+        if is_prime(num):
+            primes.append(num)
+        num += 1
+    return primes
+# Example usage
+num = int(input("Enter a number to list all primes less than it: "))
+print("Primes less than", num, ":", primes_less_than(num))
+N = int(input("Enter N to get first N primes: "))
+print("First", N, "primes:", first_n_primes(N))
+# 7. Function to check Perfect number
+def is_perfect(n):
+    if n < 2:
+        return False
+    divisors = [i for i in range(1, n) if n % i == 0]
+    return sum(divisors) == n
+print("Perfect numbers less than 1000:")
+for i in range(1, 1000):
+    if is_perfect(i):
+        print(i, end=" ")
+print()
+# 8. Function to check pangram
+import string
+def is_pangram(s):
+    alphabet = set(string.ascii_lowercase)
+    return alphabet <= set(s.lower())
+print("Is pangram?", is_pangram("The quick brown fox jumps over the lazy dog"))
+print("Is pangram?", is_pangram("Hello world"))
